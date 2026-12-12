@@ -43,6 +43,19 @@
             // (graybeard_osm_liberty_style.json, next to this page); "surpass"
             // is Surpass blue (surpass_osm_liberty_style.json).
             basemap: "openfreemap",
+            // The settings show only Style (Surpass gray, the default, or
+            // Surpass blue), Labels (Hebrew, the default, Arabic or English)
+            // and the "Future lines" switch; the background is always
+            // OpenFreeMap, popups and map-only are off.
+            // The "Future lines" switch (off at first): every project layer
+            // shows only the features whose field is in "off" (switch off)
+            // or "on" (switch on); features without the field always show.
+            // Remove to hide the switch.
+            futureFilter: {
+                field: "DISPLAY_SCOPE",
+                off: ["COMMON", "ACTIVE_ONLY"],
+                on: ["COMMON", "FULL_ONLY"],
+            },
             // Live maps: the PostGIS layers drawn from their database as it is
             // (q2vt_live.sql, run once in it, served by a tile server such as
             // Martin or pg_tileserv). Their tile address, e.g.
@@ -64,7 +77,8 @@
             if (viewer !== 'ml' && viewer !== 'ol') {
                 try { viewer = window.localStorage.getItem('q2vt:viewer'); } catch (e) { viewer = null; }
             }
-            if (viewer !== 'ol') viewer = 'ml';
+            // This map's viewer is MapLibre only.
+            viewer = 'ml';
             config.viewer = viewer;
             var zoom = parseFloat(params.get('z'));
             if (isFinite(zoom)) config.startZoom = zoom;
