@@ -47,15 +47,17 @@
             // Surpass blue), Labels (Hebrew, the default, Arabic or English)
             // and the "Future lines" switch; the background is always
             // OpenFreeMap, popups and map-only are off.
-            // The "Future lines" switch (off at first): every project layer
-            // shows only the features whose field is in "off" (switch off)
-            // or "on" (switch on); features without the field always show.
-            // Remove to hide the switch.
-            futureFilter: {
-                field: "DISPLAY_SCOPE",
-                off: ["COMMON", "ACTIVE_ONLY"],
-                on: ["COMMON", "FULL_ONLY"],
-            },
+            // The "Future lines" switch (off at first): rules by field. Every
+            // project layer shows only the features whose field is in the
+            // rule's "off" list (switch off) or "on" list (switch on); a rule
+            // without the list doesn't filter then, and features without
+            // the field always show. Remove to hide the switch.
+            futureFilter: [
+                // The LRT lines.
+                { field: "DISPLAY_SCOPE", off: ["COMMON", "ACTIVE_ONLY"], on: ["COMMON", "FULL_ONLY"] },
+                // The train stations: only those in service while off.
+                { field: "station_status", off: ["EXISTING"] },
+            ],
             // Live maps: the PostGIS layers drawn from their database as it is
             // (q2vt_live.sql, run once in it, served by a tile server such as
             // Martin or pg_tileserv). Their tile address, e.g.
